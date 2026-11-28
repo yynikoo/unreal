@@ -390,38 +390,51 @@ main.container { flex: 1; padding-top: 32px; padding-bottom: 72px; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
-/* Home: clear sky that fades into a single solid colour as you scroll. */
+/* Home: clear sky, deep at the top and glowing toward the horizon, then one solid colour. */
 body:has(.home-sky) {
-  --sky-top: #3f8fd8; --sky-mid: #7cc0f0; --sky-low: #b9e0fb; --sky-solid: #2a6fb5;
+  --sky-solid: #1f4f97;
   background:
-    radial-gradient(60% 45% at 18% 22%, rgba(255,255,255,.22), transparent 70%) top / 100% 180svh no-repeat,
-    radial-gradient(50% 40% at 85% 12%, rgba(30,90,190,.28), transparent 72%) top / 100% 180svh no-repeat,
-    radial-gradient(70% 35% at 65% 70%, rgba(255,240,225,.18), transparent 70%) top / 100% 180svh no-repeat,
-    linear-gradient(172deg, var(--sky-top) 0, var(--sky-mid) 42svh, var(--sky-low) 92svh, var(--sky-solid) 180svh) top / 100% 180svh no-repeat,
+    radial-gradient(90% 55% at 70% 100svh, rgba(255,214,190,.55), transparent 70%) top / 100% 200svh no-repeat,
+    radial-gradient(55% 40% at 12% 18%, rgba(255,255,255,.18), transparent 70%) top / 100% 200svh no-repeat,
+    radial-gradient(45% 35% at 92% 8%, rgba(24,62,150,.35), transparent 72%) top / 100% 200svh no-repeat,
+    linear-gradient(to bottom,
+      #2f6fc7 0,
+      #4f93de 25svh,
+      #86c1f1 55svh,
+      #c4e3fb 82svh,
+      #f3dfd4 100svh,
+      #9fbfe4 125svh,
+      #4d7fc0 160svh,
+      var(--sky-solid) 200svh) top / 100% 200svh no-repeat,
     var(--sky-solid);
 }
 body:has(.home-sky)::before,
 body:has(.home-sky) > .site-footer { display: none; }
 main.container:has(.home-sky) { max-width: none; padding: 0; }
-.home-sky { min-height: 300svh; }
-.home-sky-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 100svh; display: flex; align-items: center; justify-content: flex-start; padding: 96px clamp(16px, 8vw, 128px) 48px; text-align: left; }
-.home-sky h1 { color: #fff; font-size: clamp(2rem, 6vw, 4.5rem); font-style: italic; font-weight: 300; line-height: 1.2; letter-spacing: .01em; text-shadow: 0 2px 24px rgba(0,0,0,.12); }
-
-/* Two soft, semi-transparent clouds drifting slowly. */
-.sky-cloud { position: absolute; z-index: -1; pointer-events: none; filter: blur(14px); opacity: .55; animation: sky-drift 60s ease-in-out infinite alternate; }
-.sky-cloud::before, .sky-cloud::after { content: ""; position: absolute; border-radius: 50%; background: inherit; }
-.sky-cloud-a { top: 20%; right: 10%; width: 340px; height: 90px; border-radius: 90px; background: rgba(255,255,255,.75); }
-.sky-cloud-a::before { width: 160px; height: 140px; left: 50px; top: -70px; }
-.sky-cloud-a::after { width: 120px; height: 110px; left: 170px; top: -45px; }
-.sky-cloud-b { top: 62%; right: 34%; width: 240px; height: 64px; border-radius: 64px; background: rgba(255,255,255,.6); opacity: .4; animation-duration: 80s; animation-direction: alternate-reverse; }
-.sky-cloud-b::before { width: 110px; height: 96px; left: 36px; top: -48px; }
-.sky-cloud-b::after { width: 86px; height: 76px; left: 120px; top: -32px; }
-@keyframes sky-drift { from { transform: translateX(-40px); } to { transform: translateX(40px); } }
-@media (max-width: 640px) {
-  .sky-cloud-a { transform: scale(.6); right: -40px; top: 18%; }
-  .sky-cloud-b { transform: scale(.6); right: 10%; top: 70%; }
-  .sky-cloud { animation: none; }
+.home-sky { min-height: 320svh; }
+.home-sky-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 100svh; display: flex; align-items: center; justify-content: flex-start; padding: 96px clamp(16px, 9vw, 160px) 48px; text-align: left; }
+.home-sky h1 {
+  font-size: clamp(2.6rem, 7.5vw, 6rem); font-style: italic; font-weight: 400;
+  line-height: 1.35; letter-spacing: .05em; word-spacing: .12em;
+  background: linear-gradient(to top, rgba(255,255,255,.8) 0%, #fff 60%, #fff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(20,50,110,.28));
 }
+
+/* Clouds: three noise-warped layers each, kept well to the right of the text. */
+.sky-cloud { position: absolute; z-index: -1; pointer-events: none; width: 520px; height: 260px; opacity: .78; animation: sky-drift 90s ease-in-out infinite alternate; }
+.sky-cloud-layer { position: absolute; top: -400px; left: -400px; width: 360px; height: 110px; border-radius: 50%; }
+.sky-cloud-back  { box-shadow: 480px 480px 60px 0 rgba(255,255,255,.85); }
+.sky-cloud-mid   { box-shadow: 470px 470px 40px 0 rgba(236,244,252,.85); top: -410px; left: -390px; width: 320px; height: 90px; }
+.sky-cloud-front { box-shadow: 480px 455px 24px -10px rgba(255,255,255,.9); top: -415px; left: -380px; width: 260px; height: 70px; }
+.sky-cloud-a { top: 14%; right: 4%; }
+.sky-cloud-b { top: 58%; right: 16%; transform: scale(.7); opacity: .6; animation-duration: 120s; animation-direction: alternate-reverse; }
+@keyframes sky-drift { from { translate: -50px 0; } to { translate: 50px 0; } }
+@media (max-width: 900px) {
+  .sky-cloud-a { right: -120px; top: 12%; transform: scale(.7); }
+  .sky-cloud-b { right: -60px; top: 66%; transform: scale(.5); }
+}
+@media (prefers-reduced-motion: reduce) { .sky-cloud { animation: none; } }
 
 /* A full-width glass navigation bar above the immersive background. */
 .site-header { position: sticky; top: 0; width: 100%; padding: 0; background: transparent; border-bottom: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
