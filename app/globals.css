@@ -390,45 +390,84 @@ main.container { flex: 1; padding-top: 32px; padding-bottom: 72px; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
-/* Home: clear sky, deep at the top and glowing toward the horizon, then one solid colour. */
+/* Home: deep navy sky brightening to vivid blue, fine grain, then one solid colour. */
 body:has(.home-sky) {
-  --sky-solid: #1f4f97;
+  --sky-solid: #0069ad;
   background:
-    radial-gradient(90% 55% at 70% 100svh, rgba(255,214,190,.55), transparent 70%) top / 100% 200svh no-repeat,
-    radial-gradient(55% 40% at 12% 18%, rgba(255,255,255,.18), transparent 70%) top / 100% 200svh no-repeat,
-    radial-gradient(45% 35% at 92% 8%, rgba(24,62,150,.35), transparent 72%) top / 100% 200svh no-repeat,
-    linear-gradient(to bottom,
-      #2f6fc7 0,
-      #4f93de 25svh,
-      #86c1f1 55svh,
-      #c4e3fb 82svh,
-      #f3dfd4 100svh,
-      #9fbfe4 125svh,
-      #4d7fc0 160svh,
-      var(--sky-solid) 200svh) top / 100% 200svh no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(60% 45% at 85% 70svh, rgba(120,190,255,.22), transparent 70%) top / 100% 140svh no-repeat,
+    radial-gradient(50% 40% at 10% 0, rgba(0,20,60,.45), transparent 70%) top / 100% 140svh no-repeat,
+    linear-gradient(to bottom, #002661 0, #003f86 40svh, #0069ad 100svh, var(--sky-solid) 140svh) top / 100% 140svh no-repeat,
     var(--sky-solid);
 }
 body:has(.home-sky)::before,
 body:has(.home-sky) > .site-footer { display: none; }
 main.container:has(.home-sky) { max-width: none; padding: 0; }
 .home-sky { min-height: 320svh; }
-.home-sky-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 100svh; display: flex; align-items: center; justify-content: flex-start; padding: 96px clamp(16px, 9vw, 160px) 48px; text-align: left; }
-.home-sky h1 {
-  font-size: clamp(2.6rem, 7.5vw, 6rem); font-style: italic; font-weight: 400;
-  line-height: 1.35; letter-spacing: .05em; word-spacing: .12em;
-  background: linear-gradient(to top, rgba(255,255,255,.8) 0%, #fff 60%, #fff 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 2px 14px rgba(20,50,110,.28));
+.home-sky-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); align-items: center; gap: 40px; padding: 110px clamp(16px, 6vw, 96px) 64px; text-align: left; }
+.home-sky h1 { display: flex; flex-direction: column; gap: 6px; color: #fff; font-size: clamp(2.5rem, 5.6vw, 4.8rem); font-weight: 500; line-height: 1.02; letter-spacing: -.05em; }
+.home-sky h1 em { font-style: italic; font-weight: 500; letter-spacing: 0; font-size: 1.12em; padding-left: .08em; }
+.home-sky-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.sky-btn { display: inline-flex; align-items: center; min-height: 42px; padding: 9px 18px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; transition: filter 160ms, transform 160ms; }
+.sky-btn-solid { background: #fff; color: #0b1a33; }
+.sky-btn-glass { color: #fff; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.sky-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.sky-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.home-sky-gui { padding: 0 clamp(16px, 6vw, 96px) 120px; max-width: 1280px; scroll-margin-top: 90px; }
+@media (max-width: 1000px) {
+  .home-sky-hero { grid-template-columns: 1fr; gap: 48px; align-content: start; min-height: 0; padding-top: 140px; }
 }
 
+/* In-game HUD mock (ui/hud): dark rounded panels, header + pill rows, pink accent. */
+.hud-stage { --hud-bg: rgba(22,26,36,.82); --hud-row: rgba(22,26,36,.72); --hud-accent: #ff5f9e; position: relative; height: 520px; font-family: var(--font), sans-serif; color: #fff; font-size: 13px; user-select: none; }
+.hud-stage > * { position: absolute; }
+.hud-accent { color: var(--hud-accent); display: inline-flex; }
+.hud-dot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
+.hud-island { top: 0; left: 0; width: 290px; display: grid; grid-template-columns: 40px 1fr auto; grid-template-rows: auto auto; column-gap: 10px; row-gap: 8px; align-items: center; padding: 10px 14px 12px 10px; border-radius: 20px; background: rgba(6,8,14,.9); box-shadow: 0 18px 40px -18px rgba(0,0,0,.6); }
+.hud-island-art { grid-row: 1; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #ff5f9e, #7a5cff); }
+.hud-island-text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.hud-island-text b { font-weight: 600; font-size: 13px; }
+.hud-island-text span { color: rgba(255,255,255,.5); font-size: 11.5px; }
+.hud-island-time { grid-row: 1; grid-column: 3; font-size: 11px; color: rgba(255,255,255,.55); font-variant-numeric: tabular-nums; }
+.hud-island-bar { grid-column: 1 / -1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.14); overflow: hidden; }
+.hud-island-bar i { display: block; height: 100%; background: #fff; border-radius: inherit; transition: width 1s linear; }
+.hud-pillbar { top: 8px; left: 314px; display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 999px; background: rgba(6,8,14,.9); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.hud-pillbar span { display: inline-flex; align-items: center; gap: 4px; }
+.hud-panel { display: flex; flex-direction: column; gap: 4px; }
+.hud-head { display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; min-width: 132px; padding: 7px 12px; border-radius: 7px; background: var(--hud-bg); font-weight: 600; font-size: 14px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.hud-rows { display: flex; flex-direction: column; gap: 4px; }
+.hud-row { display: flex; gap: 4px; transition: opacity .3s; }
+.hud-row.off { opacity: .4; }
+.hud-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 6px; background: var(--hud-row); font-size: 12.5px; white-space: nowrap; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.hud-pill em { font-style: normal; color: rgba(255,255,255,.55); }
+.hud-key { min-width: 26px; justify-content: center; font-variant-numeric: tabular-nums; }
+.hud-check { color: var(--hud-accent); display: inline-flex; }
+.hud-face { width: 14px; height: 14px; border-radius: 3px; background: linear-gradient(#7a4a2b 0 40%, #c99a72 40%); }
+.hud-face-b { background: linear-gradient(#e0a54a 0 40%, #f0c8a0 40%); }
+.hud-binds { top: 110px; left: 0; }
+.hud-effects { top: 110px; left: 210px; }
+.hud-nearby { top: 330px; left: 30px; }
+.hud-coords { top: 300px; left: 270px; display: flex; gap: 10px; align-items: center; padding: 7px 12px; border-radius: 7px; background: var(--hud-bg); font-variant-numeric: tabular-nums; font-size: 12.5px; }
+.hud-coords i { font-style: normal; color: rgba(255,255,255,.45); margin-right: 3px; }
+.hud-toast { top: 440px; left: 190px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 8px; background: var(--hud-bg); font-size: 12.5px; animation: hud-toast-in .45s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes hud-toast-in { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+@media (max-width: 1000px) { .hud-stage { width: 560px; max-width: 100%; } }
+@media (max-width: 600px) {
+  .hud-stage { height: 460px; width: 147%; max-width: none; transform: scale(.68); transform-origin: top left; margin-bottom: -150px; }
+  .hud-pillbar { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hud-toast { animation: none; } .hud-island-bar i { transition: none; } }
+
+.sky-line { display: block; }
+
 /* Clouds: three noise-warped layers each, kept well to the right of the text. */
-.sky-cloud { position: absolute; z-index: -1; pointer-events: none; width: 520px; height: 260px; opacity: .78; animation: sky-drift 90s ease-in-out infinite alternate; }
+.sky-cloud { position: absolute; z-index: -1; pointer-events: none; width: 520px; height: 260px; opacity: .32; animation: sky-drift 90s ease-in-out infinite alternate; }
 .sky-cloud-layer { position: absolute; top: -400px; left: -400px; width: 360px; height: 110px; border-radius: 50%; }
 .sky-cloud-back  { box-shadow: 480px 480px 60px 0 rgba(255,255,255,.85); }
 .sky-cloud-mid   { box-shadow: 470px 470px 40px 0 rgba(236,244,252,.85); top: -410px; left: -390px; width: 320px; height: 90px; }
 .sky-cloud-front { box-shadow: 480px 455px 24px -10px rgba(255,255,255,.9); top: -415px; left: -380px; width: 260px; height: 70px; }
 .sky-cloud-a { top: 14%; right: 4%; }
-.sky-cloud-b { top: 58%; right: 16%; transform: scale(.7); opacity: .6; animation-duration: 120s; animation-direction: alternate-reverse; }
+.sky-cloud-b { top: 58%; right: 16%; transform: scale(.7); opacity: .22; animation-duration: 120s; animation-direction: alternate-reverse; }
 @keyframes sky-drift { from { translate: -50px 0; } to { translate: 50px 0; } }
 @media (max-width: 900px) {
   .sky-cloud-a { right: -120px; top: 12%; transform: scale(.7); }
@@ -437,7 +476,7 @@ main.container:has(.home-sky) { max-width: none; padding: 0; }
 @media (prefers-reduced-motion: reduce) { .sky-cloud { animation: none; } }
 
 /* A full-width glass navigation bar above the immersive background. */
-.site-header { position: sticky; top: 0; width: 100%; padding: 0; background: transparent; border-bottom: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+.site-header { position: sticky; top: 0; width: 100%; padding: 0; background: transparent; border-bottom: 0; backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
 body:has(.home-sky) > .site-header { position: fixed; }
 .nav { min-height: 64px; padding: 10px 20px; gap: 32px; border: 0; border-radius: 0; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .nav .brand { padding: 0; }

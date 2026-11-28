@@ -1,4 +1,8 @@
+import Link from "next/link";
 import { Dancing_Script } from "next/font/google";
+import HudShowcase from "@/components/HudShowcase";
+import ClickGui from "@/components/clickgui/ClickGui";
+import { getCurrentUser } from "@/lib/auth";
 
 const script = Dancing_Script({ subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 
@@ -27,13 +31,27 @@ function Cloud({ id, seed, className }: { id: string; seed: number; className: s
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const user = await getCurrentUser();
   return (
     <section className="home-sky" aria-labelledby="home-title">
       <div className="home-sky-hero">
         <Cloud id="cloud-a" seed={7} className="sky-cloud-a" />
         <Cloud id="cloud-b" seed={23} className="sky-cloud-b" />
-        <h1 id="home-title" className={script.className}>Starts but<br />doesn&apos;t ends.</h1>
+        <div className="home-sky-copy">
+          <h1 id="home-title">
+            <span className="sky-line">Starts but</span>
+            <span className="sky-line">doesn&apos;t <em className={script.className}>ends.</em></span>
+          </h1>
+          <div className="home-sky-actions">
+            <Link href="/purchase" className="sky-btn sky-btn-solid">Купить клиент</Link>
+            <a href="#menu" className="sky-btn sky-btn-glass">Смотреть меню</a>
+          </div>
+        </div>
+        <HudShowcase />
+      </div>
+      <div id="menu" className="home-sky-gui">
+        <ClickGui username={user?.name ?? "Player"} />
       </div>
     </section>
   );
