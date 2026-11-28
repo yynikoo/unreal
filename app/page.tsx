@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Dancing_Script } from "next/font/google";
-import { HudCluster, HudSide, HudStats } from "@/components/HudShowcase";
+import { HudCluster, HudSide, HudWatermark } from "@/components/HudShowcase";
 import ClickGui from "@/components/clickgui/ClickGui";
 import { getCurrentUser } from "@/lib/auth";
 
@@ -41,7 +41,7 @@ export default async function Home() {
       <div className="home-wrap">
         <div className="home-top">
           <div className="home-copy">
-            <HudStats />
+            <HudWatermark />
             <h1 id="home-title">
               <span className="sky-line">Starts but</span>
               <span className="sky-line">doesn&apos;t <em className={script.className}>ends.</em></span>
